@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Iterate zero is the single letter a. The next iterate is ab, agreeing with both initial prefixes named in the source.",
+      "clause": "fibonacci-word",
+      "conclusion": "Iterating the specified substitution from a produces the same words a, ab, aba, abaab and the same increasing prefix sequence on printed page 11.",
+      "definitions": "The list starts at [true], with true encoding a. The substitution sends true to [true, false] and false to [true], encoding a → ab and b → a.",
+      "dependencies": "The Lean iterate uses only the frozen Bool substitution and ordered list flatMap. The source uses the standard-word recurrence, which the iterates realize.",
+      "hypotheses": "The starting letter is built into the definition. Its fixed-point convention matches the standard sequence for the directive sequence of all ones.",
+      "nonvacuity": "Each iterate starts with a and is a prefix of the next, so these finite words determine a unique infinite word.",
+      "quantifiers": "The problem fixes one infinite Fibonacci word throughout the universal statement about positive k.",
+      "scope_and_credit": "The word is the object fixed by Frid’s definitions. The binary labels and the substitution description are the frozen formal encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the helper would produce the empty list. The designated numeral is positive for every k admitted by the conjecture.",
+      "clause": "zero-based-prefix",
+      "conclusion": "Prefix indexing preserves the starting point and the length. In the paper’s indexing, the prefix consists of the letters in positions one through n.",
+      "definitions": "List.ofFn on Fin n makes the prefix ordered by increasing index. The letter definition reads position i from the substitution iterate of index i.",
+      "dependencies": "The prefix constructor depends only on the local iterate. The citation proof identifies it with the upstream factor whose offset is zero.",
+      "hypotheses": "The diagonal lookup is valid because each iterate retains its initial a and gains at least one letter in the next step.",
+      "nonvacuity": "The length of iterate i is at least i + 1, so the fallback value in the lookup never determines any letter of a prefix.",
+      "quantifiers": "For each selected length n the prefix contains exactly the letters with zero-based indices i satisfying i < n.",
+      "scope_and_credit": "This clause refers to an initial segment, as specified by Frid. The maxima over all factors considered in other literature are a separate target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Allowing empty pieces would leave this minimum unchanged because deleting them leaves the concatenation unchanged and cannot raise the cost.",
+      "clause": "palindromic-factorization",
+      "conclusion": "The minimum in the source exceeds a budget exactly when the length of each admissible factorization is above that budget.",
+      "definitions": "List flatten is concatenation in order, List.Palindrome expresses equality with reversal, and p ≠ [] excludes pieces of length zero.",
+      "dependencies": "The frozen target expresses the minimum indirectly via a universal bound on lists. Existence is supplied by singleton factors and natural-number well-ordering.",
+      "hypotheses": "The decomposition hypotheses require exactly the displayed prefix as the concatenation and require every piece to be a nonempty palindrome.",
+      "nonvacuity": "Every finite word can be split into its singleton letters, each a nonempty palindrome, so the minimum is attained for the specified prefixes.",
+      "quantifiers": "For each k the target ranges over all ordered lists of pieces and checks every element of each list.",
+      "scope_and_credit": "This is the usual palindromic length before Frid’s Conjecture 1. It treats arbitrary admissible factors rather than only the decompositions produced by a greedy algorithm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k = 1 instance gives 100101, whose value is 17 under weights 13, 8, 5, 3, 2, 1. The k = 0 helper output is outside the conjecture.",
+      "clause": "zeckendorf-length",
+      "conclusion": "The resulting evaluation gives the Zeckendorf value in the source, with the most significant digit on the left and the weight one on the right.",
+      "definitions": "The list repeats the digit block 100 exactly 2k − 1 times and then appends 101. A digit with t digits to its right has weight Nat.fib (t + 2).",
+      "dependencies": "The Lean definition uses shifted Mathlib Fibonacci numbers. Printed page 11 uses the same sequence numbered starting with F0 = 1 and F1 = 2.",
+      "hypotheses": "The positive-parameter hypothesis ensures ordinary subtraction for the repeat count. The numeral begins with one and never has adjacent ones.",
+      "nonvacuity": "The terminal digit one has weight one, so every target length is positive. The digit list directly specifies the required length.",
+      "quantifiers": "A single length N_k is determined for each integer k at least one, with the natural parameter preserving that range.",
+      "scope_and_credit": "Frid’s numeral is a block repetition in Fibonacci numeration. Proposition 3 uses the same family only for its shorter-prefix claim with k at least three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the budget 2k is excluded. The k = 1 and k = 2 instances are retained even though the Proposition 3 minimality consequence starts at k = 3.",
+      "clause": "strict-lower-bound",
+      "conclusion": "This gives the original strict lower-bound direction of Conjecture 2. The stated upper bound 2k + 1 is a separate statement in the following paragraph.",
+      "definitions": "The count is the list length. Its comparison 2 * k < pieces.length is the strict lower bound equivalent to excluding budgets of at most 2k.",
+      "dependencies": "Only Mathlib and the local helper definitions form the target. The pinned exact-value result is used separately to construct the positive-direction proof.",
+      "hypotheses": "The antecedents fix the concatenation and enforce nonempty palindromic pieces. Neither a shorter-prefix assumption nor any previously proved bound is assumed.",
+      "nonvacuity": "The allowed parameter includes k = 1 and every designated prefix has a factorization into singletons, so the lower-bound obligation applies to actual decompositions.",
+      "quantifiers": "The Lean statement quantifies over every natural k with 1 ≤ k and then over every ordered factorization of the corresponding prefix.",
+      "scope_and_credit": "Frid posed the lower-bound conjecture in 2018. The later TrureTuring exact-value theorem covers this whole parameter range and supplies the citation proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e7480bf4c5fdcdbfa481f91616b6643414267ccb8c52a8d8a492d9f35f1a5965",
+  "repository": "lean4human/L4H-20261210-111026-E0AD-FridFibonacciPrefixPalindromicLength",
+  "reviewer_operation": "site-review-l3QAKm1EVw7BFoBX9l6xrC8GCGaZotMRmisyIiFipsM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed page 12 poses the full lower bound for every k at least one, using the palindromic-length definition on printed page 9 and the word and numeration conventions on printed pages 10–11. The five clauses cover the word, its prefix, all admissible decompositions, the specified numeral and the strict budget inequality. Single-letter decompositions justify the attained minimum. The separate upper bound, shorter-prefix theorem, odd-budget suggestion and all-factor conjecture do not enter this statement.",
+  "source_digest": "4e978dd0bfd8b6933e2de3b3711d8015eb18ed89da588d8467cb4e779bf4785e",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f=abaababaabaab\\cdots$ be the infinite Fibonacci word, the fixed point beginning with $a$ of the substitution $a\\mapsto ab$, $b\\mapsto a$.",
+      "id": "fibonacci-word",
+      "lean_fragment": "def fridFibonacciSubstitution : Bool → List Bool\n  | true => [true, false]\n  | false => [true]\n\n/-- The substitution iterates starting from a. -/\ndef fridFibonacciWord : ℕ → List Bool\n  | 0 => [true]\n  | q + 1 => (fridFibonacciWord q).flatMap fridFibonacciSubstitution",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $f[0:n]$ for its first $n$ letters.",
+      "id": "zero-based-prefix",
+      "lean_fragment": "def fridFibonacciLetter (i : ℕ) : Bool :=\n  if h : i < (fridFibonacciWord i).length then\n    (fridFibonacciWord i).get ⟨i, h⟩\n  else false\n\n/-- The first n letters of the infinite Fibonacci word. -/\ndef fridFibonacciPrefix (n : ℕ) : List Bool :=\n  List.ofFn fun i : Fin n => fridFibonacciLetter i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite word $w$, let $\\operatorname{PL}(w)$ be the smallest number of nonempty palindromes whose concatenation is $w$.",
+      "id": "palindromic-factorization",
+      "lean_fragment": "pieces.flatten = fridFibonacciPrefix (fridPrefixLength k) →\n    (∀ p ∈ pieces, p ≠ [] ∧ List.Palindrome p) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $k\\ge 1$, let $N_k$ be the value of the Zeckendorf numeral $(100)^{2k-1}101$. The numeral consists of $2k-1$ copies of the block $100$, followed by $101$. Its digits are written most significant first, with weights $1,2,3,5,\\ldots$ from right to left.",
+      "id": "zeckendorf-length",
+      "lean_fragment": "def fridFibonacciValue : List (Fin 2) → ℕ\n  | [] => 0\n  | digit :: digits => digit.val * Nat.fib (digits.length + 2) + fridFibonacciValue digits\n\n/-- The numeral with 2k−1 copies of 100 followed by 101. -/\ndef fridPrefixLength (k : ℕ) : ℕ :=\n  fridFibonacciValue ((List.replicate (2 * k - 1) [1, 0, 0]).flatten ++ [1, 0, 1])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove Frid’s Conjecture 2. For every integer $k\\ge 1$,\n$$\n\\operatorname{PL}\\bigl(f[0:N_k]\\bigr)>2k.\n$$",
+      "id": "strict-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k → ∀ pieces : List (List Bool),\n    pieces.flatten = fridFibonacciPrefix (fridPrefixLength k) →\n    (∀ p ∈ pieces, p ≠ [] ∧ List.Palindrome p) →\n    2 * k < pieces.length",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b9fd79cdd14b90504626959a73fd902c94a9087",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target encodes the strict lower bound as a bound on every nonempty palindromic factorization of the designated prefix. The separate citation solution transports the pinned exact-value theorem to that target.",
+      "credit": "Anna E. Frid posed Conjecture 2 at Numeration 2018 and reported the matching upper bound for the same prefixes. The later exact-value Lean result belongs to TrureTuring at the pinned revision.",
+      "motivation": "An explicit family of Fibonacci prefixes with increasing palindromic length gives a constructive lower bound. For k at least three, the shorter-prefix bound in Proposition 3 then identifies the first prefix above the budget 2k.",
+      "statement": "Let $f=abaababaabaab\\cdots$ be the infinite Fibonacci word, the fixed point beginning with $a$ of the substitution $a\\mapsto ab$, $b\\mapsto a$. Write $f[0:n]$ for its first $n$ letters. For a finite word $w$, let $\\operatorname{PL}(w)$ be the smallest number of nonempty palindromes whose concatenation is $w$.\n\nFor each integer $k\\ge 1$, let $N_k$ be the value of the Zeckendorf numeral $(100)^{2k-1}101$. The numeral consists of $2k-1$ copies of the block $100$, followed by $101$. Its digits are written most significant first, with weights $1,2,3,5,\\ldots$ from right to left.\n\nProve or disprove Frid’s Conjecture 2. For every integer $k\\ge 1$,\n$$\n\\operatorname{PL}\\bigl(f[0:N_k]\\bigr)>2k.\n$$",
+      "title": "Frid’s Conjecture 2 on the palindromic length of Fibonacci prefixes"
+    },
+    "zh": {
+      "contribution": "冻结目标把严格下界写为对指定前缀的每个非空回文分解的片数约束。另行准备的引用解答将固定上游的精确值定理转接到这个目标。",
+      "credit": "安娜·弗里德在 Numeration 2018 提出猜想 2，并报告同一前缀族的配套上界。覆盖全部参数的精确值 Lean 定理归于固定提交中的 TrureTuring。",
+      "motivation": "这族显式的斐波那契词前缀给出随参数增长的回文长度下界。对每个不小于三的参数，再结合原文命题 3 的较短前缀上界，即可识别首次超出预算的前缀长度。",
+      "statement": "设 $f=abaababaabaab\\cdots$ 为无限斐波那契词，即替换 $a\\mapsto ab$、$b\\mapsto a$ 以 $a$ 开头的不动点。用 $f[0:n]$ 表示它的前 $n$ 个字母。对有限词 $w$，用 $\\operatorname{PL}(w)$ 表示拼接成 $w$ 所需的最少非空回文个数。\n\n对每个整数 $k\\ge 1$，令 $N_k$ 为 Zeckendorf 数码串 $(100)^{2k-1}101$ 的值。这个数码串由 $2k-1$ 个 $100$ 接上一个 $101$ 得到。数码按高位在左写出，从右向左的权重依次为 $1,2,3,5,\\ldots$。\n\n请证明或否证弗里德猜想 2。对每个整数 $k\\ge 1$，都有\n$$\n\\operatorname{PL}\\bigl(f[0:N_k]\\bigr)>2k.\n$$",
+      "title": "弗里德猜想 2：斐波那契词前缀的回文长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111026-E0AD-FridFibonacciPrefixPalindromicLength",
+  "review_scope": {
+    "boundary_cases": "The first allowed k is one, giving the six-digit numeral 100101. The hypothesis excludes k = 0 and hence any unintended case from truncated natural subtraction. There is no requirement that the chosen prefix be the first one to cross its budget.",
+    "correspondence": {
+      "conclusion": "A factorization into at most 2k pieces would give a list length at most 2k. Requiring each admissible length to be strictly larger is equivalent to the stated strict inequality on the minimum.",
+      "correspondence": "The Fibonacci substitution iterates obey the standard recurrence on printed pages 10–11. The nonempty palindromic factorizations of the resulting prefix have an attained minimum because the singleton-letter partition exists.",
+      "definitions": "Printed pages 9 and 11 fix the minimum palindrome count, the Fibonacci word and the Zeckendorf weights. The frozen list encoding uses the same starting letter, the same leading prefix and the digit weight Nat.fib (tail length + 2).",
+      "hypotheses": "The sole numerical bound is 1 ≤ k. The two implications on a list of pieces express the defining conditions of a decomposition into nonempty palindromes of exactly the specified prefix.",
+      "reviewer": "site-review-l3QAKm1EVw7BFoBX9l6xrC8GCGaZotMRmisyIiFipsM",
+      "scope": "The target covers every k at least one. The shorter-prefix result only starts at k = 3 and the reported upper bound concerns a separate direction. The odd-budget suggestion and the general factor conjecture are separate questions.",
+      "source_statement": "Frid’s Conjecture 2 on printed page 12 asks for every positive integer k whether the stated Fibonacci prefix avoids all concatenations using at most 2k palindromes. The target fixes that universal proposition in its positive direction."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the finite-prefix and numeral encodings locally. The 2018 upper bound, Proposition 3, and the later TrureTuring theorem are not hypotheses of the registered proposition.",
+    "domains": "The source parameter ranges over positive integers, identified with naturals at least one. Letters are a binary alphabet, digit values are Fin 2, and a decomposition is an ordered list of finite words.",
+    "nonvacuity": "For every allowed k the length is positive because the final Zeckendorf digit is one with weight one. The constructed prefix has that length, and its decomposition into singleton letters satisfies the hypotheses.",
+    "preparer": "site-publication-8b9fd79cdd14b90504626959a73fd902c94a9087",
+    "reviewer": "site-review-l3QAKm1EVw7BFoBX9l6xrC8GCGaZotMRmisyIiFipsM",
+    "source_sha256": "4e978dd0bfd8b6933e2de3b3711d8015eb18ed89da588d8467cb4e779bf4785e",
+    "target_digest": "c2a9f7eaa0fd0a00be46874b774c4d73995723a63617d72c0f1777e05a494462"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anna E. Frid"
+    ],
+    "locator": "Printed p. 12 (PDF p. 17), Conjecture 2 and the paragraph immediately following it.",
+    "path": "README.md",
+    "prior_credit": "Frid’s abstract reports a matching upper bound of 2k+1 for the same prefix family. Proposition 3 covers shorter prefixes for k ≥ 3. TrureTuring later formalized the exact value 2k+1 for every k ≥ 1, which implies the conjectured strict lower bound.",
+    "revision": "8b9fd79cdd14b90504626959a73fd902c94a9087",
+    "sha256": "4e978dd0bfd8b6933e2de3b3711d8015eb18ed89da588d8467cb4e779bf4785e"
+  },
+  "source_digest": "4e978dd0bfd8b6933e2de3b3711d8015eb18ed89da588d8467cb4e779bf4785e",
+  "sources": {
+    "README.md": {
+      "sha256": "4e978dd0bfd8b6933e2de3b3711d8015eb18ed89da588d8467cb4e779bf4785e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The Fibonacci substitution, with `true` for a and `false` for b. -/\ndef fridFibonacciSubstitution : Bool → List Bool\n  | true => [true, false]\n  | false => [true]\n\n/-- The substitution iterates starting from a. -/\ndef fridFibonacciWord : ℕ → List Bool\n  | 0 => [true]\n  | q + 1 => (fridFibonacciWord q).flatMap fridFibonacciSubstitution\n\n/-- The zero-based letter at index i is already present in iterate i. -/\ndef fridFibonacciLetter (i : ℕ) : Bool :=\n  if h : i < (fridFibonacciWord i).length then\n    (fridFibonacciWord i).get ⟨i, h⟩\n  else false\n\n/-- The first n letters of the infinite Fibonacci word. -/\ndef fridFibonacciPrefix (n : ℕ) : List Bool :=\n  List.ofFn fun i : Fin n => fridFibonacciLetter i\n\n/-- Evaluate digits listed most significant first, with rightmost weights 1, 2, 3, 5, and so on. -/\ndef fridFibonacciValue : List (Fin 2) → ℕ\n  | [] => 0\n  | digit :: digits => digit.val * Nat.fib (digits.length + 2) + fridFibonacciValue digits\n\n/-- The numeral with 2k−1 copies of 100 followed by 101. -/\ndef fridPrefixLength (k : ℕ) : ℕ :=\n  fridFibonacciValue ((List.replicate (2 * k - 1) [1, 0, 0]).flatten ++ [1, 0, 1])\n\n/-- Frid's Conjecture 2. Every palindromic factorization of the specified prefix has more than 2k pieces. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k → ∀ pieces : List (List Bool),\n    pieces.flatten = fridFibonacciPrefix (fridPrefixLength k) →\n    (∀ p ∈ pieces, p ≠ [] ∧ List.Palindrome p) →\n    2 * k < pieces.length\n",
+    "state": "preparing",
+    "target_digest": "c2a9f7eaa0fd0a00be46874b774c4d73995723a63617d72c0f1777e05a494462"
+  },
+  "target_id": "proposition"
+}
