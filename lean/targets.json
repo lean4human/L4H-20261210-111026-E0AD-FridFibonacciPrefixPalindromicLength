@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111026-E0AD-FridFibonacciPrefixPalindromicLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $f=abaababaabaab\\cdots$ be the infinite Fibonacci word, the fixed point beginning with $a$ of the substitution $a\\mapsto ab$, $b\\mapsto a$. Write $f[0:n]$ for its first $n$ letters. For a finite word $w$, let $\\operatorname{PL}(w)$ be the smallest number of nonempty palindromes whose concatenation is $w$.\n\nFor each integer $k\\ge 1$, let $N_k$ be the value of the Zeckendorf numeral $(100)^{2k-1}101$. The numeral consists of $2k-1$ copies of the block $100$, followed by $101$. Its digits are written most significant first, with weights $1,2,3,5,\\ldots$ from right to left.\n\nProve or disprove Frid’s Conjecture 2. For every integer $k\\ge 1$,\n$$\n\\operatorname{PL}\\bigl(f[0:N_k]\\bigr)>2k.\n$$",
+          "title": "Frid’s Conjecture 2 on the palindromic length of Fibonacci prefixes",
+          "value": "This gives an explicit family of Fibonacci prefixes with unbounded palindromic length. For k ≥ 3, combining it with Proposition 3 identifies the first prefix length whose palindromic length exceeds 2k."
+        },
+        "zh": {
+          "statement": "设 $f=abaababaabaab\\cdots$ 为无限斐波那契词，即替换 $a\\mapsto ab$、$b\\mapsto a$ 以 $a$ 开头的不动点。用 $f[0:n]$ 表示它的前 $n$ 个字母。对有限词 $w$，用 $\\operatorname{PL}(w)$ 表示拼接成 $w$ 所需的最少非空回文个数。\n\n对每个整数 $k\\ge 1$，令 $N_k$ 为 Zeckendorf 数码串 $(100)^{2k-1}101$ 的值。这个数码串由 $2k-1$ 个 $100$ 接上一个 $101$ 得到。数码按高位在左写出，从右向左的权重依次为 $1,2,3,5,\\ldots$。\n\n请证明或否证弗里德猜想 2。对每个整数 $k\\ge 1$，都有\n$$\n\\operatorname{PL}\\bigl(f[0:N_k]\\bigr)>2k.\n$$",
+          "title": "弗里德猜想 2：斐波那契词前缀的回文长度",
+          "value": "该猜想给出一族回文长度无界的显式斐波那契词前缀。对每个 $k\\ge 3$，结合命题 3 可确定回文长度超过 $2k$ 的最短前缀长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anna E. Frid"
+        ],
+        "locator": "Printed p. 12 (PDF p. 17), Conjecture 2 and the paragraph immediately following it.",
+        "path": "README.md",
+        "prior_credit": "Frid’s abstract reports a matching upper bound of 2k+1 for the same prefix family. Proposition 3 covers shorter prefixes for k ≥ 3. TrureTuring later formalized the exact value 2k+1 for every k ≥ 1, which implies the conjectured strict lower bound.",
+        "revision": "8b9fd79cdd14b90504626959a73fd902c94a9087",
+        "sha256": "4e978dd0bfd8b6933e2de3b3711d8015eb18ed89da588d8467cb4e779bf4785e"
+      },
+      "state": "preparing",
+      "target_digest": "c2a9f7eaa0fd0a00be46874b774c4d73995723a63617d72c0f1777e05a494462"
+    }
+  }
 }
