@@ -24,6 +24,30 @@
           "value": "该猜想给出一族回文长度无界的显式斐波那契词前缀。对每个 $k\\ge 3$，结合命题 3 可确定回文长度超过 $2k$ 的最短前缀长度。"
         }
       },
+      "review": {
+        "boundary_cases": "The first allowed k is one, giving the six-digit numeral 100101. The hypothesis excludes k = 0 and hence any unintended case from truncated natural subtraction. There is no requirement that the chosen prefix be the first one to cross its budget.",
+        "correspondence": {
+          "conclusion": "A factorization into at most 2k pieces would give a list length at most 2k. Requiring each admissible length to be strictly larger is equivalent to the stated strict inequality on the minimum.",
+          "correspondence": "The Fibonacci substitution iterates obey the standard recurrence on printed pages 10–11. The nonempty palindromic factorizations of the resulting prefix have an attained minimum because the singleton-letter partition exists.",
+          "definitions": "Printed pages 9 and 11 fix the minimum palindrome count, the Fibonacci word and the Zeckendorf weights. The frozen list encoding uses the same starting letter, the same leading prefix and the digit weight Nat.fib (tail length + 2).",
+          "hypotheses": "The sole numerical bound is 1 ≤ k. The two implications on a list of pieces express the defining conditions of a decomposition into nonempty palindromes of exactly the specified prefix.",
+          "reviewer": "site-review-l3QAKm1EVw7BFoBX9l6xrC8GCGaZotMRmisyIiFipsM",
+          "scope": "The target covers every k at least one. The shorter-prefix result only starts at k = 3 and the reported upper bound concerns a separate direction. The odd-budget suggestion and the general factor conjecture are separate questions.",
+          "source_statement": "Frid’s Conjecture 2 on printed page 12 asks for every positive integer k whether the stated Fibonacci prefix avoids all concatenations using at most 2k palindromes. The target fixes that universal proposition in its positive direction."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the finite-prefix and numeral encodings locally. The 2018 upper bound, Proposition 3, and the later TrureTuring theorem are not hypotheses of the registered proposition.",
+        "domains": "The source parameter ranges over positive integers, identified with naturals at least one. Letters are a binary alphabet, digit values are Fin 2, and a decomposition is an ordered list of finite words.",
+        "evidence": {
+          "audit_sha256": "9b00041ed44c7667cb9ed27a4c3f539690f62b71d32b9052f122d2ca50d9ccb4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e7480bf4c5fdcdbfa481f91616b6643414267ccb8c52a8d8a492d9f35f1a5965"
+        },
+        "nonvacuity": "For every allowed k the length is positive because the final Zeckendorf digit is one with weight one. The constructed prefix has that length, and its decomposition into singleton letters satisfies the hypotheses.",
+        "preparer": "site-publication-8b9fd79cdd14b90504626959a73fd902c94a9087",
+        "reviewer": "site-review-l3QAKm1EVw7BFoBX9l6xrC8GCGaZotMRmisyIiFipsM",
+        "source_sha256": "4e978dd0bfd8b6933e2de3b3711d8015eb18ed89da588d8467cb4e779bf4785e",
+        "target_digest": "c2a9f7eaa0fd0a00be46874b774c4d73995723a63617d72c0f1777e05a494462"
+      },
       "source": {
         "authors": [
           "Anna E. Frid"
@@ -34,7 +58,7 @@
         "revision": "8b9fd79cdd14b90504626959a73fd902c94a9087",
         "sha256": "4e978dd0bfd8b6933e2de3b3711d8015eb18ed89da588d8467cb4e779bf4785e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c2a9f7eaa0fd0a00be46874b774c4d73995723a63617d72c0f1777e05a494462"
     }
   }
