@@ -55,8 +55,9 @@ private theorem fridTargetLength_eq (k : ℕ) :
     | succ m ih =>
         simp only [List.replicate_succ, List.flatten_cons, ih,
           D5.S1.Words.Powers.wordPower_succ]
-  simpa only [fridPrefixLength, D5.S1.Words.FridPrefix.N, hPower] using
-    fridTargetValue_eq ((List.replicate (2 * k - 1) [1, 0, 0]).flatten ++ [1, 0, 1])
+  unfold fridPrefixLength D5.S1.Words.FridPrefix.N
+  rw [hPower (2 * k - 1)]
+  exact fridTargetValue_eq _
 
 open D5.S1.Words D5.S1.Words.FridPrefix in
 theorem wishpool_solution : wishpool_target_prop := by
