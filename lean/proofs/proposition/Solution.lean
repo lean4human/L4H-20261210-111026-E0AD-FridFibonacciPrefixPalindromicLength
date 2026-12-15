@@ -47,7 +47,15 @@ private theorem fridTargetValue_eq (digits : List (Fin 2)) :
 
 private theorem fridTargetLength_eq (k : ℕ) :
     fridPrefixLength k = D5.S1.Words.FridPrefix.N k := by
-  simpa only [fridPrefixLength, D5.S1.Words.FridPrefix.N, D5.S1.Words.Powers.wordPower] using
+  have hPower (m : ℕ) :
+      (List.replicate m ([1, 0, 0] : List (Fin 2))).flatten =
+        D5.S1.Words.Powers.wordPower m [1, 0, 0] := by
+    induction m with
+    | zero => rfl
+    | succ m ih =>
+        simp only [List.replicate_succ, List.flatten_cons, ih,
+          D5.S1.Words.Powers.wordPower_succ]
+  simpa only [fridPrefixLength, D5.S1.Words.FridPrefix.N, hPower] using
     fridTargetValue_eq ((List.replicate (2 * k - 1) [1, 0, 0]).flatten ++ [1, 0, 1])
 
 open D5.S1.Words D5.S1.Words.FridPrefix in
