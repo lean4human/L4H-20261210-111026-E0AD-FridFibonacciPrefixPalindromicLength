@@ -16,9 +16,23 @@ private theorem fridTargetPrefix_eq (n : ℕ) :
   unfold fridFibonacciPrefix D5.S1.Words.goldenFactor
   apply congrArg List.ofFn
   funext i
-  have hi := D5.S1.Words.index_lt_diagonal_level (i : ℕ)
-  simpa only [Nat.zero_add, fridFibonacciLetter, fridTargetWord_eq, dif_pos hi] using
-    (D5.S1.Words.goldenWord_eq_fibWord_get (i : ℕ) (i : ℕ) hi).symm
+  have hUpstream := D5.S1.Words.index_lt_diagonal_level (i : ℕ)
+  have hTarget : (i : ℕ) < (fridFibonacciWord (i : ℕ)).length := by
+    simpa only [fridTargetWord_eq] using hUpstream
+  have get_eq_of_word_eq (u v : List Bool) (h : u = v)
+      (hu : (i : ℕ) < u.length) (hv : (i : ℕ) < v.length) :
+      u.get ⟨(i : ℕ), hu⟩ = v.get ⟨(i : ℕ), hv⟩ := by
+    subst v
+    rfl
+  calc
+    fridFibonacciLetter (i : ℕ) =
+        (fridFibonacciWord (i : ℕ)).get ⟨(i : ℕ), hTarget⟩ := by
+      simp only [fridFibonacciLetter, dif_pos hTarget]
+    _ = (D5.S0.Tower.GoldenGapWord.fibWord (i : ℕ)).get ⟨(i : ℕ), hUpstream⟩ :=
+      get_eq_of_word_eq _ _ (fridTargetWord_eq (i : ℕ)) hTarget hUpstream
+    _ = _ := by
+      simpa only [Nat.zero_add, Nat.add_zero] using
+        (D5.S1.Words.goldenWord_eq_fibWord_get (i : ℕ) (i : ℕ) hUpstream).symm
 
 private theorem fridTargetValue_eq (digits : List (Fin 2)) :
     fridFibonacciValue digits =
